@@ -4,7 +4,38 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Added - Attention Kernel Suite 🆕
+### Added - Runtime Integration Layer 🆕
+- **metal_llm_runtime** - Static C++ library providing high-level runtime API
+  - Kernel dispatcher for Metal compute kernel management
+  - Buffer pool for efficient GPU memory reuse
+  - Device initialization and management
+  - High-level operation wrappers:
+    - `vectorAdd(A, B, C, count)` - Vector addition
+    - `silu(input, output, size)` - SiLU activation
+    - `gemm(A, B, C, M, N, K)` - Matrix multiplication
+    - `rmsnorm(input, weight, output, rows, hidden_dim, epsilon)` - RMS normalization
+    - `softmax(input, output, rows, cols)` - Softmax operation
+    - `attention(Q, K, V, output, heads, seq_len, head_dim)` - Multi-head attention
+    - `registerKernel(name, source)` - Dynamic kernel registration
+    - `run1D(kernel_name, buffers, count)` - Generic kernel execution
+  - Statistics collection and reporting
+  - Abstraction layer hiding Metal API complexity
+
+- **runtime/include/metal_llm/** - Public header files
+  - `runtime.h` - Main runtime interface
+  - `device.h` - Device management
+  - `kernel_dispatcher.h` - Kernel execution
+  - `buffer_pool.h` - Buffer management
+
+- **test_runtime.cpp** - Comprehensive runtime integration test suite (389 lines)
+  - Tests all high-level runtime API wrappers
+  - Validates buffer pool reuse and memory efficiency
+  - Tests custom kernel registration and execution
+  - Includes runtime statistics output
+  - All 8 tests verify proper abstraction and GPU execution
+  - **Result**: ALL 8 TESTS PASSED
+
+### Added - Attention Kernel Suite
 - **test_attention.cpp** - Comprehensive unified test suite for attention operations (747 lines)
   - Single-head causal attention kernel test (seq=16, seq=128)
   - Multi-head causal attention kernel test (heads=8, seq=64, dim=64)
@@ -54,8 +85,13 @@ All notable changes to this project will be documented in this file.
 - **Changelog file** for version tracking
 
 ### Verified - Kernel Execution ✅
+- test_runtime execution: **ALL 8 TESTS PASSED** (exit code 0) 🆕
+  - Runtime API wrappers all functional
+  - Buffer pool reuse working efficiently
+  - Custom kernel registration and execution validated
+  - Metal framework abstraction layer verified
 - test_kernels execution: **ALL 5 TESTS PASSED** (exit code 0)
-- test_attention execution: **ALL 5 TESTS PASSED** (exit code 0) 🆕
+- test_attention execution: **ALL 5 TESTS PASSED** (exit code 0)
 - GPU/CPU numerical matching across all transformer operations
 - Causal attention masking correctness verified
 - Softmax stability preserved with max-subtraction technique
@@ -72,7 +108,7 @@ All notable changes to this project will be documented in this file.
 
 ## Project Status
 
-### Current Phase: Attention Kernels Implemented ✨
+### Current Phase: Runtime Integration Complete ✨
 - [x] Build system setup (CMake)
 - [x] Metal framework integration
 - [x] Vector addition kernel (tested)
@@ -80,7 +116,12 @@ All notable changes to this project will be documented in this file.
 - [x] **RMSNorm kernel** (tested & verified)
 - [x] **SiLU activation kernel** (tested & verified)
 - [x] **Softmax kernel** (tested & verified, stability confirmed)
-- [x] **Attention kernels** (tested & verified, both single-head and multi-head) 🆕
+- [x] **Attention kernels** (tested & verified, both single-head and multi-head)
+- [x] **Runtime integration layer** (tested & verified) 🆕
+  - Kernel dispatcher
+  - Buffer pool management
+  - High-level API wrappers
+  - Custom kernel registration
 - [x] Test infrastructure (CMake test targets)
 - [x] CPU reference implementations
 - [x] GPU/CPU numerical verification
@@ -95,7 +136,16 @@ All notable changes to this project will be documented in this file.
 - [ ] Comprehensive documentation
 
 ### Test Coverage
-- **Attention Kernels**: 5/5 tests passing (100%) 🆕
+- **Runtime Integration**: 8/8 tests passing (100%) 🆕
+  - Vector Add: PASS
+  - SiLU: PASS
+  - GEMM: PASS
+  - RMSNorm: PASS
+  - Softmax: PASS
+  - Attention: PASS
+  - Buffer Pool Reuse: PASS
+  - Custom Kernel Registration: PASS
+- **Attention Kernels**: 5/5 tests passing (100%)
   - Single-Head Attention (seq=16): PASS
   - Single-Head Attention (seq=128): PASS
   - Multi-Head Attention (heads=8): PASS
@@ -111,7 +161,7 @@ All notable changes to this project will be documented in this file.
   - Vector Add: PASS
   - GEMM: PASS
 
-**Total Test Coverage**: 12/12 tests passing (100%)
+**Total Test Coverage**: 20/20 tests passing (100%)
 
 ### Known Issues
 None currently reported

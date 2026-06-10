@@ -1,5 +1,7 @@
-CMakeFiles/test_gemm.dir/kernels/tests/test_gemm.cpp.o: \
-  /Users/sahilgulati/MetalLLM/kernels/tests/test_gemm.cpp \
+CMakeFiles/test_runtime.dir/runtime/tests/test_runtime.cpp.o: \
+  /Users/sahilgulati/MetalLLM/runtime/tests/test_runtime.cpp \
+  /Users/sahilgulati/MetalLLM/runtime/include/metal_llm/runtime.h \
+  /Users/sahilgulati/MetalLLM/runtime/include/metal_llm/device.h \
   /Users/sahilgulati/MetalLLM/external/metal-cpp/Foundation/Foundation.hpp \
   /Users/sahilgulati/MetalLLM/external/metal-cpp/Foundation/NSArray.hpp \
   /Users/sahilgulati/MetalLLM/external/metal-cpp/Foundation/NSObject.hpp \
@@ -161,7 +163,6 @@ CMakeFiles/test_gemm.dir/kernels/tests/test_gemm.cpp.o: \
   /Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stdarg_va_arg.h \
   /Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stdarg___va_copy.h \
   /Library/Developer/CommandLineTools/usr/lib/clang/21/include/__stdarg_va_copy.h \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/dlfcn.h \
   /Users/sahilgulati/MetalLLM/external/metal-cpp/Foundation/NSTypes.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/assert.h \
@@ -1124,6 +1125,8 @@ CMakeFiles/test_gemm.dir/kernels/tests/test_gemm.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/stack \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/stack.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/print \
+  /Users/sahilgulati/MetalLLM/runtime/include/metal_llm/buffer_pool.h \
+  /Users/sahilgulati/MetalLLM/runtime/include/metal_llm/kernel_dispatcher.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/chrono \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/file_clock.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/forward_list \

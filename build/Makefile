@@ -117,6 +117,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named metal_llm_runtime
+
+# Build rule for target.
+metal_llm_runtime: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 metal_llm_runtime
+.PHONY : metal_llm_runtime
+
+# fast build rule for target.
+metal_llm_runtime/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/metal_llm_runtime.dir/build.make CMakeFiles/metal_llm_runtime.dir/build
+.PHONY : metal_llm_runtime/fast
+
+#=============================================================================
 # Target rules for targets named test_vector_add
 
 # Build rule for target.
@@ -167,6 +180,19 @@ test_attention: cmake_check_build_system
 test_attention/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_attention.dir/build.make CMakeFiles/test_attention.dir/build
 .PHONY : test_attention/fast
+
+#=============================================================================
+# Target rules for targets named test_runtime
+
+# Build rule for target.
+test_runtime: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_runtime
+.PHONY : test_runtime
+
+# fast build rule for target.
+test_runtime/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_runtime.dir/build.make CMakeFiles/test_runtime.dir/build
+.PHONY : test_runtime/fast
 
 kernels/tests/test_attention.o: kernels/tests/test_attention.cpp.o
 .PHONY : kernels/tests/test_attention.o
@@ -264,6 +290,54 @@ kernels/tests/test_vector_add.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_vector_add.dir/build.make CMakeFiles/test_vector_add.dir/kernels/tests/test_vector_add.cpp.s
 .PHONY : kernels/tests/test_vector_add.cpp.s
 
+runtime/src/runtime.o: runtime/src/runtime.cpp.o
+.PHONY : runtime/src/runtime.o
+
+# target to build an object file
+runtime/src/runtime.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/metal_llm_runtime.dir/build.make CMakeFiles/metal_llm_runtime.dir/runtime/src/runtime.cpp.o
+.PHONY : runtime/src/runtime.cpp.o
+
+runtime/src/runtime.i: runtime/src/runtime.cpp.i
+.PHONY : runtime/src/runtime.i
+
+# target to preprocess a source file
+runtime/src/runtime.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/metal_llm_runtime.dir/build.make CMakeFiles/metal_llm_runtime.dir/runtime/src/runtime.cpp.i
+.PHONY : runtime/src/runtime.cpp.i
+
+runtime/src/runtime.s: runtime/src/runtime.cpp.s
+.PHONY : runtime/src/runtime.s
+
+# target to generate assembly for a file
+runtime/src/runtime.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/metal_llm_runtime.dir/build.make CMakeFiles/metal_llm_runtime.dir/runtime/src/runtime.cpp.s
+.PHONY : runtime/src/runtime.cpp.s
+
+runtime/tests/test_runtime.o: runtime/tests/test_runtime.cpp.o
+.PHONY : runtime/tests/test_runtime.o
+
+# target to build an object file
+runtime/tests/test_runtime.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_runtime.dir/build.make CMakeFiles/test_runtime.dir/runtime/tests/test_runtime.cpp.o
+.PHONY : runtime/tests/test_runtime.cpp.o
+
+runtime/tests/test_runtime.i: runtime/tests/test_runtime.cpp.i
+.PHONY : runtime/tests/test_runtime.i
+
+# target to preprocess a source file
+runtime/tests/test_runtime.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_runtime.dir/build.make CMakeFiles/test_runtime.dir/runtime/tests/test_runtime.cpp.i
+.PHONY : runtime/tests/test_runtime.cpp.i
+
+runtime/tests/test_runtime.s: runtime/tests/test_runtime.cpp.s
+.PHONY : runtime/tests/test_runtime.s
+
+# target to generate assembly for a file
+runtime/tests/test_runtime.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_runtime.dir/build.make CMakeFiles/test_runtime.dir/runtime/tests/test_runtime.cpp.s
+.PHONY : runtime/tests/test_runtime.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -272,9 +346,11 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... metal_llm_runtime"
 	@echo "... test_attention"
 	@echo "... test_gemm"
 	@echo "... test_kernels"
+	@echo "... test_runtime"
 	@echo "... test_vector_add"
 	@echo "... kernels/tests/test_attention.o"
 	@echo "... kernels/tests/test_attention.i"
@@ -288,6 +364,12 @@ help:
 	@echo "... kernels/tests/test_vector_add.o"
 	@echo "... kernels/tests/test_vector_add.i"
 	@echo "... kernels/tests/test_vector_add.s"
+	@echo "... runtime/src/runtime.o"
+	@echo "... runtime/src/runtime.i"
+	@echo "... runtime/src/runtime.s"
+	@echo "... runtime/tests/test_runtime.o"
+	@echo "... runtime/tests/test_runtime.i"
+	@echo "... runtime/tests/test_runtime.s"
 .PHONY : help
 
 

@@ -63,17 +63,21 @@ CMAKE_BINARY_DIR = /Users/sahilgulati/MetalLLM/build
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
+all: CMakeFiles/metal_llm_runtime.dir/all
 all: CMakeFiles/test_vector_add.dir/all
 all: CMakeFiles/test_gemm.dir/all
 all: CMakeFiles/test_kernels.dir/all
 all: CMakeFiles/test_attention.dir/all
+all: CMakeFiles/test_runtime.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
+codegen: CMakeFiles/metal_llm_runtime.dir/codegen
 codegen: CMakeFiles/test_vector_add.dir/codegen
 codegen: CMakeFiles/test_gemm.dir/codegen
 codegen: CMakeFiles/test_kernels.dir/codegen
 codegen: CMakeFiles/test_attention.dir/codegen
+codegen: CMakeFiles/test_runtime.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -81,11 +85,45 @@ preinstall:
 .PHONY : preinstall
 
 # The main recursive "clean" target.
+clean: CMakeFiles/metal_llm_runtime.dir/clean
 clean: CMakeFiles/test_vector_add.dir/clean
 clean: CMakeFiles/test_gemm.dir/clean
 clean: CMakeFiles/test_kernels.dir/clean
 clean: CMakeFiles/test_attention.dir/clean
+clean: CMakeFiles/test_runtime.dir/clean
 .PHONY : clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/metal_llm_runtime.dir
+
+# All Build rule for target.
+CMakeFiles/metal_llm_runtime.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/metal_llm_runtime.dir/build.make CMakeFiles/metal_llm_runtime.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/metal_llm_runtime.dir/build.make CMakeFiles/metal_llm_runtime.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=1,2 "Built target metal_llm_runtime"
+.PHONY : CMakeFiles/metal_llm_runtime.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/metal_llm_runtime.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/sahilgulati/MetalLLM/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/metal_llm_runtime.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/sahilgulati/MetalLLM/build/CMakeFiles 0
+.PHONY : CMakeFiles/metal_llm_runtime.dir/rule
+
+# Convenience name for target.
+metal_llm_runtime: CMakeFiles/metal_llm_runtime.dir/rule
+.PHONY : metal_llm_runtime
+
+# codegen rule for target.
+CMakeFiles/metal_llm_runtime.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/metal_llm_runtime.dir/build.make CMakeFiles/metal_llm_runtime.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=1,2 "Finished codegen for target metal_llm_runtime"
+.PHONY : CMakeFiles/metal_llm_runtime.dir/codegen
+
+# clean rule for target.
+CMakeFiles/metal_llm_runtime.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/metal_llm_runtime.dir/build.make CMakeFiles/metal_llm_runtime.dir/clean
+.PHONY : CMakeFiles/metal_llm_runtime.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/test_vector_add.dir
@@ -94,7 +132,7 @@ clean: CMakeFiles/test_attention.dir/clean
 CMakeFiles/test_vector_add.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_vector_add.dir/build.make CMakeFiles/test_vector_add.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_vector_add.dir/build.make CMakeFiles/test_vector_add.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=7,8 "Built target test_vector_add"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=11,12 "Built target test_vector_add"
 .PHONY : CMakeFiles/test_vector_add.dir/all
 
 # Build rule for subdir invocation for target.
@@ -111,7 +149,7 @@ test_vector_add: CMakeFiles/test_vector_add.dir/rule
 # codegen rule for target.
 CMakeFiles/test_vector_add.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_vector_add.dir/build.make CMakeFiles/test_vector_add.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=7,8 "Finished codegen for target test_vector_add"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=11,12 "Finished codegen for target test_vector_add"
 .PHONY : CMakeFiles/test_vector_add.dir/codegen
 
 # clean rule for target.
@@ -126,7 +164,7 @@ CMakeFiles/test_vector_add.dir/clean:
 CMakeFiles/test_gemm.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_gemm.dir/build.make CMakeFiles/test_gemm.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_gemm.dir/build.make CMakeFiles/test_gemm.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=3,4 "Built target test_gemm"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=5,6 "Built target test_gemm"
 .PHONY : CMakeFiles/test_gemm.dir/all
 
 # Build rule for subdir invocation for target.
@@ -143,7 +181,7 @@ test_gemm: CMakeFiles/test_gemm.dir/rule
 # codegen rule for target.
 CMakeFiles/test_gemm.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_gemm.dir/build.make CMakeFiles/test_gemm.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=3,4 "Finished codegen for target test_gemm"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=5,6 "Finished codegen for target test_gemm"
 .PHONY : CMakeFiles/test_gemm.dir/codegen
 
 # clean rule for target.
@@ -158,7 +196,7 @@ CMakeFiles/test_gemm.dir/clean:
 CMakeFiles/test_kernels.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_kernels.dir/build.make CMakeFiles/test_kernels.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_kernels.dir/build.make CMakeFiles/test_kernels.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=5,6 "Built target test_kernels"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=7,8 "Built target test_kernels"
 .PHONY : CMakeFiles/test_kernels.dir/all
 
 # Build rule for subdir invocation for target.
@@ -175,7 +213,7 @@ test_kernels: CMakeFiles/test_kernels.dir/rule
 # codegen rule for target.
 CMakeFiles/test_kernels.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_kernels.dir/build.make CMakeFiles/test_kernels.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=5,6 "Finished codegen for target test_kernels"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=7,8 "Finished codegen for target test_kernels"
 .PHONY : CMakeFiles/test_kernels.dir/codegen
 
 # clean rule for target.
@@ -190,7 +228,7 @@ CMakeFiles/test_kernels.dir/clean:
 CMakeFiles/test_attention.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_attention.dir/build.make CMakeFiles/test_attention.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_attention.dir/build.make CMakeFiles/test_attention.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=1,2 "Built target test_attention"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=3,4 "Built target test_attention"
 .PHONY : CMakeFiles/test_attention.dir/all
 
 # Build rule for subdir invocation for target.
@@ -207,13 +245,45 @@ test_attention: CMakeFiles/test_attention.dir/rule
 # codegen rule for target.
 CMakeFiles/test_attention.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_attention.dir/build.make CMakeFiles/test_attention.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=1,2 "Finished codegen for target test_attention"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=3,4 "Finished codegen for target test_attention"
 .PHONY : CMakeFiles/test_attention.dir/codegen
 
 # clean rule for target.
 CMakeFiles/test_attention.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_attention.dir/build.make CMakeFiles/test_attention.dir/clean
 .PHONY : CMakeFiles/test_attention.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_runtime.dir
+
+# All Build rule for target.
+CMakeFiles/test_runtime.dir/all: CMakeFiles/metal_llm_runtime.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_runtime.dir/build.make CMakeFiles/test_runtime.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_runtime.dir/build.make CMakeFiles/test_runtime.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=9,10 "Built target test_runtime"
+.PHONY : CMakeFiles/test_runtime.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_runtime.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/sahilgulati/MetalLLM/build/CMakeFiles 4
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_runtime.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/sahilgulati/MetalLLM/build/CMakeFiles 0
+.PHONY : CMakeFiles/test_runtime.dir/rule
+
+# Convenience name for target.
+test_runtime: CMakeFiles/test_runtime.dir/rule
+.PHONY : test_runtime
+
+# codegen rule for target.
+CMakeFiles/test_runtime.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_runtime.dir/build.make CMakeFiles/test_runtime.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/sahilgulati/MetalLLM/build/CMakeFiles --progress-num=9,10 "Finished codegen for target test_runtime"
+.PHONY : CMakeFiles/test_runtime.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_runtime.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_runtime.dir/build.make CMakeFiles/test_runtime.dir/clean
+.PHONY : CMakeFiles/test_runtime.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

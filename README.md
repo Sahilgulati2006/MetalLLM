@@ -33,7 +33,27 @@ MetalLLM/
 
 ## Recent Changes (2026-06-10)
 
-### Transformer Kernel Suite Implementation ⭐ NEW
+### Runtime Integration & High-Level API 🆕
+- ✅ **metal_llm_runtime** - Static library providing unified runtime API
+  - Kernel dispatcher for Metal compute kernel execution
+  - Buffer pool management for efficient memory reuse
+  - Device management and initialization
+  - High-level operation wrappers (vectorAdd, silu, gemm, rmsnorm, softmax, attention)
+  - Custom kernel registration and execution
+
+- ✅ **test_runtime.cpp** - Comprehensive runtime integration test suite (389 lines) 🆕
+  - **TEST 1: Vector Add** - Runtime wrapper for vector addition (4096 elements)
+  - **TEST 2: SiLU** - Runtime SiLU activation (2048 elements)
+  - **TEST 3: GEMM** - Runtime matrix multiplication (64×64×64)
+  - **TEST 4: RMSNorm** - Runtime normalization (2×256 rows×dims)
+  - **TEST 5: Softmax** - Runtime softmax (4×256 rows×cols)
+  - **TEST 6: Attention** - Runtime multi-head attention (4 heads, seq=32, dim=64)
+  - **TEST 7: Buffer Pool Reuse** - Validates buffer pool reuse metrics
+  - **TEST 8: Custom Kernel Registration** - Tests dynamic kernel registration
+  - Tests Metal framework abstraction and runtime efficiency
+  - **Result**: All tests PASSED (exit code 0)
+
+### Transformer Kernel Suite Implementation
 - ✅ **test_kernels.cpp** - Unified comprehensive kernel test suite (575 lines)
   - **RMSNorm Test**: Root Mean Square Normalization (Rows: 4, Hidden: 512)
   - **SiLU Test**: Swish activation function (Size: 4096)
@@ -43,7 +63,7 @@ MetalLLM/
   - All tests include GPU/CPU reference comparisons and verification
   - **Result**: All tests PASSED (exit code 0)
 
-- ✅ **test_attention.cpp** - Comprehensive attention kernel test suite (747 lines) 🆕
+- ✅ **test_attention.cpp** - Comprehensive attention kernel test suite (747 lines)
   - **Single-Head Attention (Small)**: seq=16, head_dim=64
   - **Single-Head Attention (Large)**: seq=128, head_dim=64
   - **Multi-Head Attention**: num_heads=8, seq=64, head_dim=64
@@ -63,10 +83,12 @@ MetalLLM/
 
 ### Build & Testing
 - ✅ Successfully built project using CMake
+- ✅ metal_llm_runtime library compiled (static library) 🆕
+- ✅ test_runtime compiled and executed (ALL 8 TESTS PASSED) 🆕
 - ✅ test_vector_add compiled and verified
 - ✅ test_gemm compiled and executed (PASSED)
 - ✅ test_kernels compiled and executed (ALL 5 TESTS PASSED)
-- ✅ test_attention compiled and executed (ALL 5 TESTS PASSED) 🆕
+- ✅ test_attention compiled and executed (ALL 5 TESTS PASSED)
 - ✅ Verified Metal framework integration
 - ✅ metal-cpp external dependency properly configured
 
@@ -158,9 +180,17 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 All test executables compile and run successfully:
 
 ```bash
+# Runtime Integration Test Suite (8 comprehensive tests)
+./test_runtime    # ✅ ALL 8 TESTS PASSED 🆕
+                  # Tests: Vector Add, SiLU, GEMM, RMSNorm, Softmax, Attention, Buffer Pool, Custom Kernels
+
 # Unified Transformer Kernel Test Suite (5 comprehensive tests)
 ./test_kernels    # ✅ ALL 5 TESTS PASSED
                   # Tests: RMSNorm, SiLU, SiLU Multiply, Softmax, Softmax Stability
+
+# Attention Kernel Test Suite (5 comprehensive tests)
+./test_attention  # ✅ ALL 5 TESTS PASSED
+                  # Tests: Single-Head (small/large), Multi-Head, Causal Mask, Benchmark
 
 # Individual GEMM Test
 ./test_gemm       # ✅ PASSED
@@ -171,7 +201,24 @@ All test executables compile and run successfully:
 
 ### Test Details
 
-**test_kernels** - Comprehensive transformer kernel validation:
+**test_runtime** - Runtime integration validation (8 tests): 🆕
+1. **Vector Add** (4096 elements) - High-level vector addition through runtime wrapper
+2. **SiLU** (2048 elements) - Runtime SiLU activation wrapper
+3. **GEMM** (64×64×64) - Runtime matrix multiplication wrapper
+4. **RMSNorm** (2×256 rows×dims) - Runtime normalization wrapper
+5. **Softmax** (4×256 rows×cols) - Runtime softmax wrapper
+6. **Attention** (4 heads, seq=32, dim=64) - Runtime multi-head attention wrapper
+7. **Buffer Pool Reuse** - Validates buffer pool efficiency and reuse metrics
+8. **Custom Kernel Registration** - Tests dynamic kernel registration and execution
+
+Each test includes:
+- Runtime wrapper API usage
+- Metal framework abstraction validation
+- Buffer management through runtime
+- Performance metrics reporting
+- Runtime statistics collection
+
+**test_kernels** - Comprehensive transformer kernel validation (5 tests):
 1. **RMSNorm** (4 rows × 512 dims) - Layer normalization with weight scaling
 2. **SiLU** (4096 elements) - Swish activation: x * sigmoid(x)
 3. **SiLU Multiply** (4096 elements) - Fused gate⊗up operation
@@ -183,6 +230,20 @@ Each test includes:
 - GPU kernel execution
 - Numerical comparison (tolerance: 1e-4 to 1e-3)
 - Special checks (softmax row sums = 1.0, numerical stability for large values)
+
+**test_attention** - Comprehensive attention kernel validation (5 tests):
+1. **Single-Head Attention (small)** (seq=16, dim=64) - Small sequence causal attention
+2. **Single-Head Attention (large)** (seq=128, dim=64) - Longer sequence validation
+3. **Multi-Head Attention** (heads=8, seq=64, dim=64) - Parallel head computation
+4. **Causal Mask Verification** (seq=4, dim=4) - Validates strict causality constraint
+5. **Attention Benchmark** - Performance analysis across different configurations
+
+Each test includes:
+- CPU reference implementation (single-head and multi-head variants)
+- GPU kernel execution with causal masking
+- Numerical comparison (tolerance: 1e-3 to 1e-2)
+- Performance benchmarking with GPU vs CPU timing
+- Attention pattern correctness validation (causality enforcement)
 
 ## Troubleshooting
 

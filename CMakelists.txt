@@ -4,65 +4,65 @@ project(MetalLLM LANGUAGES CXX OBJCXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Find Metal and Foundation frameworks
+# Find frameworks
 find_library(METAL_FRAMEWORK Metal REQUIRED)
 find_library(FOUNDATION_FRAMEWORK Foundation REQUIRED)
 find_library(METALKIT_FRAMEWORK MetalKit REQUIRED)
 
-# metal-cpp headers location
-# Adjust this path based on your actual extraction structure
+# metal-cpp headers
 set(METAL_CPP_DIR ${CMAKE_SOURCE_DIR}/external/metal-cpp)
 
-# Verify the path exists
 if(NOT EXISTS "${METAL_CPP_DIR}/Foundation/Foundation.hpp")
-    message(FATAL_ERROR 
+    message(FATAL_ERROR
         "metal-cpp not found at ${METAL_CPP_DIR}\n"
         "Please download from https://developer.apple.com/metal/cpp/\n"
-        "and extract to external/metal-cpp/ so that\n"
-        "external/metal-cpp/Foundation/Foundation.hpp exists."
+        "and extract to external/metal-cpp/"
     )
 endif()
 
 message(STATUS "Found metal-cpp at: ${METAL_CPP_DIR}")
 
-# Include directories
+# Global include directories
 include_directories(${METAL_CPP_DIR})
+include_directories(${CMAKE_SOURCE_DIR}/runtime/include)
 
-# Vector Add Test
-add_executable(test_vector_add kernels/tests/test_vector_add.cpp)
-target_link_libraries(test_vector_add
+# Common link libraries
+set(METAL_LIBS
     ${METAL_FRAMEWORK}
     ${FOUNDATION_FRAMEWORK}
     ${METALKIT_FRAMEWORK}
 )
+
+# ─── Runtime Library (static) ───
+add_library(metal_llm_runtime STATIC
+    runtime/src/runtime.cpp
+)
+target_include_directories(metal_llm_runtime PUBLIC
+    ${CMAKE_SOURCE_DIR}/runtime/include
+    ${METAL_CPP_DIR}
+)
+target_link_libraries(metal_llm_runtime ${METAL_LIBS})
+target_compile_options(metal_llm_runtime PRIVATE -fno-objc-arc)
+
+# ─── Previous Test Targets ───
+
+add_executable(test_vector_add kernels/tests/test_vector_add.cpp)
+target_link_libraries(test_vector_add ${METAL_LIBS})
 target_compile_options(test_vector_add PRIVATE -fno-objc-arc)
 
-
-# GEMM Test
 add_executable(test_gemm kernels/tests/test_gemm.cpp)
-target_link_libraries(test_gemm
-    ${METAL_FRAMEWORK}
-    ${FOUNDATION_FRAMEWORK}
-    ${METALKIT_FRAMEWORK}
-)
+target_link_libraries(test_gemm ${METAL_LIBS})
 target_compile_options(test_gemm PRIVATE -fno-objc-arc)
 
-
-# Transformer Kernels Test (RMSNorm, SiLU, Softmax)
 add_executable(test_kernels kernels/tests/test_kernels.cpp)
-target_link_libraries(test_kernels
-    ${METAL_FRAMEWORK}
-    ${FOUNDATION_FRAMEWORK}
-    ${METALKIT_FRAMEWORK}
-)
+target_link_libraries(test_kernels ${METAL_LIBS})
 target_compile_options(test_kernels PRIVATE -fno-objc-arc)
 
-
-# Attention Kernel Test
 add_executable(test_attention kernels/tests/test_attention.cpp)
-target_link_libraries(test_attention
-    ${METAL_FRAMEWORK}
-    ${FOUNDATION_FRAMEWORK}
-    ${METALKIT_FRAMEWORK}
-)
+target_link_libraries(test_attention ${METAL_LIBS})
 target_compile_options(test_attention PRIVATE -fno-objc-arc)
+
+# ─── Runtime Test (NEW) ───
+add_executable(test_runtime runtime/tests/test_runtime.cpp)
+target_link_libraries(test_runtime metal_llm_runtime ${METAL_LIBS})
+target_compile_options(test_runtime PRIVATE -fno-objc-arc)
