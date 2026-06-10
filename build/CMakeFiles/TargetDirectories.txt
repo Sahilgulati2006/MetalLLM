@@ -1,0 +1,3 @@
+/Users/sahilgulati/MetalLLM/build/CMakeFiles/test_vector_add.dir
+/Users/sahilgulati/MetalLLM/build/CMakeFiles/edit_cache.dir
+/Users/sahilgulati/MetalLLM/build/CMakeFiles/rebuild_cache.dir
