@@ -129,6 +129,43 @@ test_vector_add/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_vector_add.dir/build.make CMakeFiles/test_vector_add.dir/build
 .PHONY : test_vector_add/fast
 
+#=============================================================================
+# Target rules for targets named test_gemm
+
+# Build rule for target.
+test_gemm: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_gemm
+.PHONY : test_gemm
+
+# fast build rule for target.
+test_gemm/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_gemm.dir/build.make CMakeFiles/test_gemm.dir/build
+.PHONY : test_gemm/fast
+
+kernels/tests/test_gemm.o: kernels/tests/test_gemm.cpp.o
+.PHONY : kernels/tests/test_gemm.o
+
+# target to build an object file
+kernels/tests/test_gemm.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_gemm.dir/build.make CMakeFiles/test_gemm.dir/kernels/tests/test_gemm.cpp.o
+.PHONY : kernels/tests/test_gemm.cpp.o
+
+kernels/tests/test_gemm.i: kernels/tests/test_gemm.cpp.i
+.PHONY : kernels/tests/test_gemm.i
+
+# target to preprocess a source file
+kernels/tests/test_gemm.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_gemm.dir/build.make CMakeFiles/test_gemm.dir/kernels/tests/test_gemm.cpp.i
+.PHONY : kernels/tests/test_gemm.cpp.i
+
+kernels/tests/test_gemm.s: kernels/tests/test_gemm.cpp.s
+.PHONY : kernels/tests/test_gemm.s
+
+# target to generate assembly for a file
+kernels/tests/test_gemm.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_gemm.dir/build.make CMakeFiles/test_gemm.dir/kernels/tests/test_gemm.cpp.s
+.PHONY : kernels/tests/test_gemm.cpp.s
+
 kernels/tests/test_vector_add.o: kernels/tests/test_vector_add.cpp.o
 .PHONY : kernels/tests/test_vector_add.o
 
@@ -161,7 +198,11 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... test_gemm"
 	@echo "... test_vector_add"
+	@echo "... kernels/tests/test_gemm.o"
+	@echo "... kernels/tests/test_gemm.i"
+	@echo "... kernels/tests/test_gemm.s"
 	@echo "... kernels/tests/test_vector_add.o"
 	@echo "... kernels/tests/test_vector_add.i"
 	@echo "... kernels/tests/test_vector_add.s"
