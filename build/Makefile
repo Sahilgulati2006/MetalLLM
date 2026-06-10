@@ -155,6 +155,43 @@ test_kernels/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_kernels.dir/build.make CMakeFiles/test_kernels.dir/build
 .PHONY : test_kernels/fast
 
+#=============================================================================
+# Target rules for targets named test_attention
+
+# Build rule for target.
+test_attention: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_attention
+.PHONY : test_attention
+
+# fast build rule for target.
+test_attention/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_attention.dir/build.make CMakeFiles/test_attention.dir/build
+.PHONY : test_attention/fast
+
+kernels/tests/test_attention.o: kernels/tests/test_attention.cpp.o
+.PHONY : kernels/tests/test_attention.o
+
+# target to build an object file
+kernels/tests/test_attention.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_attention.dir/build.make CMakeFiles/test_attention.dir/kernels/tests/test_attention.cpp.o
+.PHONY : kernels/tests/test_attention.cpp.o
+
+kernels/tests/test_attention.i: kernels/tests/test_attention.cpp.i
+.PHONY : kernels/tests/test_attention.i
+
+# target to preprocess a source file
+kernels/tests/test_attention.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_attention.dir/build.make CMakeFiles/test_attention.dir/kernels/tests/test_attention.cpp.i
+.PHONY : kernels/tests/test_attention.cpp.i
+
+kernels/tests/test_attention.s: kernels/tests/test_attention.cpp.s
+.PHONY : kernels/tests/test_attention.s
+
+# target to generate assembly for a file
+kernels/tests/test_attention.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_attention.dir/build.make CMakeFiles/test_attention.dir/kernels/tests/test_attention.cpp.s
+.PHONY : kernels/tests/test_attention.cpp.s
+
 kernels/tests/test_gemm.o: kernels/tests/test_gemm.cpp.o
 .PHONY : kernels/tests/test_gemm.o
 
@@ -235,9 +272,13 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... test_attention"
 	@echo "... test_gemm"
 	@echo "... test_kernels"
 	@echo "... test_vector_add"
+	@echo "... kernels/tests/test_attention.o"
+	@echo "... kernels/tests/test_attention.i"
+	@echo "... kernels/tests/test_attention.s"
 	@echo "... kernels/tests/test_gemm.o"
 	@echo "... kernels/tests/test_gemm.i"
 	@echo "... kernels/tests/test_gemm.s"

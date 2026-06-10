@@ -4,7 +4,29 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Added - Transformer Kernel Suite 🆕
+### Added - Attention Kernel Suite 🆕
+- **test_attention.cpp** - Comprehensive unified test suite for attention operations (747 lines)
+  - Single-head causal attention kernel test (seq=16, seq=128)
+  - Multi-head causal attention kernel test (heads=8, seq=64, dim=64)
+  - Causal mask verification (seq=4, dim=4)
+  - Attention benchmark with timing analysis (GPU vs CPU)
+  - All tests include CPU reference implementations and numerical verification
+  - Tolerance settings: 1e-3 to 1e-2 for floating-point comparison
+  - Enforces strict causality: Q[t] only attends to K[0..t]
+
+- **attention.metal** - Causal attention kernel implementations
+  - `attention_single_head`: Single-head causal attention with parallel reduction
+  - `attention_multi_head`: Multi-head causal attention supporting multiple attention heads
+  - Threadgroup-based parallel computation for maximum and sum reductions
+  - Supports sequence lengths up to 4096 (threadgroup shared memory limit)
+  - Scale factor: 1.0 / sqrt(head_dim) applied to scores
+
+- **CMakeLists.txt Updates**
+  - Added test_attention build target with Metal framework linking
+  - Configured -fno-objc-arc compilation flag
+  - Proper thread group size configuration for attention kernels
+
+### Added - Transformer Kernel Suite
 - **test_kernels.cpp** - Comprehensive unified test suite for transformer operations (575 lines)
   - RMSNorm kernel test with parallel reduction (4x512 inputs)
   - SiLU activation kernel test (4096 elements)
@@ -20,7 +42,7 @@ All notable changes to this project will be documented in this file.
   - `softmax.metal` - Numerically stable softmax with row-wise operations
   - `gemm.metal` - General matrix multiplication kernel
   - `vector_add.metal` - Vector addition kernel
-  - `attention.metal` - Multi-head attention kernels
+  - `attention.metal` - Single-head and multi-head causal attention kernels
 
 - **CMakeLists.txt Updates**
   - Added test_kernels build target with Metal framework linking
@@ -33,10 +55,13 @@ All notable changes to this project will be documented in this file.
 
 ### Verified - Kernel Execution ✅
 - test_kernels execution: **ALL 5 TESTS PASSED** (exit code 0)
+- test_attention execution: **ALL 5 TESTS PASSED** (exit code 0) 🆕
 - GPU/CPU numerical matching across all transformer operations
+- Causal attention masking correctness verified
 - Softmax stability preserved with max-subtraction technique
 - RMSNorm parallel reduction correctness verified
 - SiLU activation computation accuracy confirmed
+- Multi-head attention parallel computation validated
 - Metal framework integration fully functional
 
 ### Fixed
@@ -47,7 +72,7 @@ All notable changes to this project will be documented in this file.
 
 ## Project Status
 
-### Current Phase: Transformer Kernels Implementation ✨
+### Current Phase: Attention Kernels Implemented ✨
 - [x] Build system setup (CMake)
 - [x] Metal framework integration
 - [x] Vector addition kernel (tested)
@@ -55,10 +80,11 @@ All notable changes to this project will be documented in this file.
 - [x] **RMSNorm kernel** (tested & verified)
 - [x] **SiLU activation kernel** (tested & verified)
 - [x] **Softmax kernel** (tested & verified, stability confirmed)
-- [x] **Attention kernels** (basic structure in place)
+- [x] **Attention kernels** (tested & verified, both single-head and multi-head) 🆕
 - [x] Test infrastructure (CMake test targets)
 - [x] CPU reference implementations
 - [x] GPU/CPU numerical verification
+- [x] Performance benchmarking infrastructure
 - [x] Runtime device management
 - [x] Memory management infrastructure
 - [x] GGUF format support
@@ -69,6 +95,12 @@ All notable changes to this project will be documented in this file.
 - [ ] Comprehensive documentation
 
 ### Test Coverage
+- **Attention Kernels**: 5/5 tests passing (100%) 🆕
+  - Single-Head Attention (seq=16): PASS
+  - Single-Head Attention (seq=128): PASS
+  - Multi-Head Attention (heads=8): PASS
+  - Causal Mask Verification: PASS
+  - Attention Benchmark: PASS
 - **Transformation Kernels**: 5/5 tests passing (100%)
   - RMSNorm: PASS
   - SiLU: PASS
@@ -78,6 +110,8 @@ All notable changes to this project will be documented in this file.
 - **Linear Operations**: 2/2 tests passing (100%)
   - Vector Add: PASS
   - GEMM: PASS
+
+**Total Test Coverage**: 12/12 tests passing (100%)
 
 ### Known Issues
 None currently reported

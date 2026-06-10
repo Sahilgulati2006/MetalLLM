@@ -56,3 +56,13 @@ target_link_libraries(test_kernels
     ${METALKIT_FRAMEWORK}
 )
 target_compile_options(test_kernels PRIVATE -fno-objc-arc)
+
+
+# Attention Kernel Test
+add_executable(test_attention kernels/tests/test_attention.cpp)
+target_link_libraries(test_attention
+    ${METAL_FRAMEWORK}
+    ${FOUNDATION_FRAMEWORK}
+    ${METALKIT_FRAMEWORK}
+)
+target_compile_options(test_attention PRIVATE -fno-objc-arc)

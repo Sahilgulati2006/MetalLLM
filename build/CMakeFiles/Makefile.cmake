@@ -60,4 +60,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/test_vector_add.dir/DependInfo.cmake"
   "CMakeFiles/test_gemm.dir/DependInfo.cmake"
   "CMakeFiles/test_kernels.dir/DependInfo.cmake"
+  "CMakeFiles/test_attention.dir/DependInfo.cmake"
   )

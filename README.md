@@ -43,19 +43,30 @@ MetalLLM/
   - All tests include GPU/CPU reference comparisons and verification
   - **Result**: All tests PASSED (exit code 0)
 
+- ✅ **test_attention.cpp** - Comprehensive attention kernel test suite (747 lines) 🆕
+  - **Single-Head Attention (Small)**: seq=16, head_dim=64
+  - **Single-Head Attention (Large)**: seq=128, head_dim=64
+  - **Multi-Head Attention**: num_heads=8, seq=64, head_dim=64
+  - **Causal Mask Verification**: Validates causal masking (seq=4, dim=4)
+  - **Attention Benchmark**: Performance comparison with various configurations
+  - Includes CPU reference implementations and GPU/CPU numerical verification
+  - Causal attention masking enforced (Q[t] only attends to K[0..t])
+  - **Result**: All tests PASSED
+
 ### Metal Kernel Files
 - ✅ `kernels/metal/rmsnorm.metal` - RMSNorm kernel with parallel reduction
 - ✅ `kernels/metal/silu.metal` - SiLU and fused SiLU multiply kernels
 - ✅ `kernels/metal/softmax.metal` - Numerically stable softmax implementation
 - ✅ `kernels/metal/gemm.metal` - General matrix multiplication kernel
 - ✅ `kernels/metal/vector_add.metal` - Vector addition kernel
-- ✅ `kernels/metal/attention.metal` - Multi-head attention kernels
+- ✅ `kernels/metal/attention.metal` - Single-head and multi-head causal attention kernels
 
 ### Build & Testing
 - ✅ Successfully built project using CMake
 - ✅ test_vector_add compiled and verified
 - ✅ test_gemm compiled and executed (PASSED)
 - ✅ test_kernels compiled and executed (ALL 5 TESTS PASSED)
+- ✅ test_attention compiled and executed (ALL 5 TESTS PASSED) 🆕
 - ✅ Verified Metal framework integration
 - ✅ metal-cpp external dependency properly configured
 
