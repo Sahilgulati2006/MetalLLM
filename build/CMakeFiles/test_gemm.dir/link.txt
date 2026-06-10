@@ -1,1 +1,0 @@
-/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/test_gemm.dir/kernels/tests/test_gemm.cpp.o -o test_gemm  -framework Metal -framework Foundation -framework MetalKit

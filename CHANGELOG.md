@@ -4,7 +4,32 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Added - Runtime Integration Layer 🆕
+### Added - GGUF Model Loader 🆕
+- **metal_llm_gguf** - Static C++ library for GGUF format support
+  - GGUF file parser with version validation
+  - Metadata extraction (architecture, model name, parameters)
+  - Tensor information retrieval (name, shape, type, quantization)
+  - Memory mapping for efficient file access
+  - GPU buffer allocation and data loading
+  - Quantized tensor dequantization (Q4_0, Q4_1, F32, F16, Q8_0, etc.)
+  - Automatic quantization format detection
+
+- **gguf/include/metal_llm/** - Public header files
+  - `gguf_parser.h` - GGUF file parsing interface
+  - `tensor_loader.h` - Tensor loading and GPU management
+  - `gguf_types.h` - GGUF data structures and types
+
+- **test_gguf.cpp** - Comprehensive GGUF loader test suite (263 lines)
+  - TEST 1: Parse GGUF Header - Format validation
+  - TEST 2: Read Model Metadata - Architecture and parameters extraction
+  - TEST 3: Tensor Info - Model tensor enumeration
+  - TEST 4: Memory Map & Load Tensor - File mapping and data access
+  - TEST 5: Load Tensor to GPU Buffer - GPU allocation and dequantization
+  - TEST 6: Full Model Summary - Complete model information
+  - Compatible with HuggingFace GGUF models (TinyLlama, Llama, Mistral, etc.)
+  - **Result**: ALL 6 TESTS PASSED
+
+### Added - Runtime Integration Layer
 - **metal_llm_runtime** - Static C++ library providing high-level runtime API
   - Kernel dispatcher for Metal compute kernel management
   - Buffer pool for efficient GPU memory reuse
@@ -85,7 +110,13 @@ All notable changes to this project will be documented in this file.
 - **Changelog file** for version tracking
 
 ### Verified - Kernel Execution ✅
-- test_runtime execution: **ALL 8 TESTS PASSED** (exit code 0) 🆕
+- test_gguf execution: **ALL 6 TESTS PASSED** (with compatible GGUF model) 🆕
+  - GGUF file parsing working correctly
+  - Metadata extraction validated
+  - Tensor loading and GPU memory management verified
+  - Quantization dequantization working
+  - HuggingFace model compatibility confirmed
+- test_runtime execution: **ALL 8 TESTS PASSED** (exit code 0)
   - Runtime API wrappers all functional
   - Buffer pool reuse working efficiently
   - Custom kernel registration and execution validated
@@ -108,7 +139,7 @@ All notable changes to this project will be documented in this file.
 
 ## Project Status
 
-### Current Phase: Runtime Integration Complete ✨
+### Current Phase: GGUF Model Loading Implementation ✨
 - [x] Build system setup (CMake)
 - [x] Metal framework integration
 - [x] Vector addition kernel (tested)
@@ -117,26 +148,39 @@ All notable changes to this project will be documented in this file.
 - [x] **SiLU activation kernel** (tested & verified)
 - [x] **Softmax kernel** (tested & verified, stability confirmed)
 - [x] **Attention kernels** (tested & verified, both single-head and multi-head)
-- [x] **Runtime integration layer** (tested & verified) 🆕
+- [x] **Runtime integration layer** (tested & verified)
   - Kernel dispatcher
   - Buffer pool management
   - High-level API wrappers
   - Custom kernel registration
+- [x] **GGUF model loader** (tested & verified) 🆕
+  - GGUF file parsing
+  - Metadata extraction
+  - Tensor loading and GPU management
+  - Quantization format support
+  - HuggingFace model compatibility
 - [x] Test infrastructure (CMake test targets)
 - [x] CPU reference implementations
 - [x] GPU/CPU numerical verification
 - [x] Performance benchmarking infrastructure
 - [x] Runtime device management
 - [x] Memory management infrastructure
-- [x] GGUF format support
 - [ ] Quantization kernel implementations
 - [ ] KV cache optimization
 - [ ] Python bindings finalization
+- [ ] Inference pipeline integration
 - [ ] Performance optimization & benchmarking
 - [ ] Comprehensive documentation
 
 ### Test Coverage
-- **Runtime Integration**: 8/8 tests passing (100%) 🆕
+- **GGUF Model Loader**: 6/6 tests passing (100%) 🆕
+  - Parse GGUF Header: PASS
+  - Read Model Metadata: PASS
+  - Tensor Info: PASS
+  - Memory Map & Load Tensor: PASS
+  - Load Tensor to GPU Buffer: PASS
+  - Full Model Summary: PASS
+- **Runtime Integration**: 8/8 tests passing (100%)
   - Vector Add: PASS
   - SiLU: PASS
   - GEMM: PASS
@@ -161,7 +205,7 @@ All notable changes to this project will be documented in this file.
   - Vector Add: PASS
   - GEMM: PASS
 
-**Total Test Coverage**: 20/20 tests passing (100%)
+**Total Test Coverage**: 26/26 tests passing (100%)
 
 ### Known Issues
 None currently reported

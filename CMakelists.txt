@@ -66,3 +66,24 @@ target_compile_options(test_attention PRIVATE -fno-objc-arc)
 add_executable(test_runtime runtime/tests/test_runtime.cpp)
 target_link_libraries(test_runtime metal_llm_runtime ${METAL_LIBS})
 target_compile_options(test_runtime PRIVATE -fno-objc-arc)
+
+# ─── GGUF Library ───
+add_library(metal_llm_gguf STATIC
+    gguf/src/gguf_parser.cpp
+    gguf/src/tensor_loader.cpp
+)
+target_include_directories(metal_llm_gguf PUBLIC
+    ${CMAKE_SOURCE_DIR}/gguf/include
+    ${METAL_CPP_DIR}
+)
+target_link_libraries(metal_llm_gguf ${METAL_LIBS})
+target_compile_options(metal_llm_gguf PRIVATE -fno-objc-arc)
+
+# ─── GGUF Test ───
+add_executable(test_gguf gguf/tests/test_gguf.cpp)
+target_include_directories(test_gguf PRIVATE
+    ${CMAKE_SOURCE_DIR}/gguf/include
+    ${METAL_CPP_DIR}
+)
+target_link_libraries(test_gguf metal_llm_gguf ${METAL_LIBS})
+target_compile_options(test_gguf PRIVATE -fno-objc-arc)

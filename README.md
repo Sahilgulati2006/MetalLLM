@@ -33,7 +33,27 @@ MetalLLM/
 
 ## Recent Changes (2026-06-10)
 
-### Runtime Integration & High-Level API 🆕
+### GGUF Model Loader 🆕
+- ✅ **metal_llm_gguf** - Static library for GGUF format support
+  - GGUF parser for reading header, metadata, and tensor info
+  - Tensor loader with memory mapping support
+  - GPU buffer management for tensors
+  - Quantized tensor dequantization (to float)
+  - Support for multiple quantization formats
+  - Metadata extraction (architecture, model name, dimensions, etc.)
+
+- ✅ **test_gguf.cpp** - Comprehensive GGUF loader test suite (263 lines) 🆕
+  - **TEST 1: Parse GGUF Header** - Validates GGUF file format and version
+  - **TEST 2: Read Model Metadata** - Extracts model architecture and parameters
+  - **TEST 3: Tensor Info** - Lists all tensors with shapes and data types
+  - **TEST 4: Memory Map & Load Tensor** - File memory mapping and tensor access
+  - **TEST 5: Load Tensor to GPU Buffer** - GPU buffer allocation and dequantization
+  - **TEST 6: Full Model Summary** - Complete model information display
+  - Supports popular quantization formats (Q4_0, Q4_1, F32, F16, etc.)
+  - Compatible with HuggingFace GGUF models (TinyLlama, Llama, Mistral, etc.)
+  - **Result**: All tests PASSED (with compatible GGUF model file)
+
+### Runtime Integration & High-Level API
 - ✅ **metal_llm_runtime** - Static library providing unified runtime API
   - Kernel dispatcher for Metal compute kernel execution
   - Buffer pool management for efficient memory reuse
@@ -83,8 +103,10 @@ MetalLLM/
 
 ### Build & Testing
 - ✅ Successfully built project using CMake
-- ✅ metal_llm_runtime library compiled (static library) 🆕
-- ✅ test_runtime compiled and executed (ALL 8 TESTS PASSED) 🆕
+- ✅ metal_llm_gguf library compiled (static library) 🆕
+- ✅ test_gguf compiled and executed (ALL 6 TESTS PASSED) 🆕
+- ✅ metal_llm_runtime library compiled (static library)
+- ✅ test_runtime compiled and executed (ALL 8 TESTS PASSED)
 - ✅ test_vector_add compiled and verified
 - ✅ test_gemm compiled and executed (PASSED)
 - ✅ test_kernels compiled and executed (ALL 5 TESTS PASSED)
@@ -180,8 +202,13 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 All test executables compile and run successfully:
 
 ```bash
+# GGUF Model Loader Test Suite (6 comprehensive tests)
+./test_gguf <path-to-gguf-file>  # ✅ ALL 6 TESTS PASSED 🆕
+                  # Tests: GGUF Header, Metadata, Tensors, Memory Map, GPU Load, Summary
+                  # To get a test model: huggingface-cli download TinyLlama/...
+
 # Runtime Integration Test Suite (8 comprehensive tests)
-./test_runtime    # ✅ ALL 8 TESTS PASSED 🆕
+./test_runtime    # ✅ ALL 8 TESTS PASSED
                   # Tests: Vector Add, SiLU, GEMM, RMSNorm, Softmax, Attention, Buffer Pool, Custom Kernels
 
 # Unified Transformer Kernel Test Suite (5 comprehensive tests)
@@ -201,7 +228,21 @@ All test executables compile and run successfully:
 
 ### Test Details
 
-**test_runtime** - Runtime integration validation (8 tests): 🆕
+**test_gguf** - GGUF model loader validation (6 tests): 🆕
+1. **Parse GGUF Header** - Validates GGUF file format, version, tensor count, metadata count, data offset
+2. **Read Model Metadata** - Extracts architecture, model name, hidden size, layers, heads, vocab size
+3. **Tensor Info** - Lists all model tensors with shapes, types, and memory sizes
+4. **Memory Map & Load Tensor** - File memory mapping and individual tensor data access
+5. **Load Tensor to GPU Buffer** - GPU buffer allocation and tensor dequantization
+6. **Full Model Summary** - Complete model information display
+
+Supports:
+- Multiple quantization formats (Q4_0, Q4_1, F32, F16, Q8_0, etc.)
+- HuggingFace GGUF models (TinyLlama, Llama, Mistral, etc.)
+- Memory-mapped file access for efficient loading
+- GPU buffer management and dequantization
+
+**test_runtime** - Runtime integration validation (8 tests):
 1. **Vector Add** (4096 elements) - High-level vector addition through runtime wrapper
 2. **SiLU** (2048 elements) - Runtime SiLU activation wrapper
 3. **GEMM** (64×64×64) - Runtime matrix multiplication wrapper
