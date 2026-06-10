@@ -33,9 +33,29 @@ MetalLLM/
 
 ## Recent Changes (2026-06-10)
 
+### Transformer Kernel Suite Implementation ⭐ NEW
+- ✅ **test_kernels.cpp** - Unified comprehensive kernel test suite (575 lines)
+  - **RMSNorm Test**: Root Mean Square Normalization (Rows: 4, Hidden: 512)
+  - **SiLU Test**: Swish activation function (Size: 4096)
+  - **SiLU Multiply Test**: Fused gate operation (Size: 4096)
+  - **Softmax Test**: Standard softmax (Rows: 8, Cols: 512)
+  - **Softmax Stability Test**: Numerical stability with large values (Rows: 2, Cols: 256)
+  - All tests include GPU/CPU reference comparisons and verification
+  - **Result**: All tests PASSED (exit code 0)
+
+### Metal Kernel Files
+- ✅ `kernels/metal/rmsnorm.metal` - RMSNorm kernel with parallel reduction
+- ✅ `kernels/metal/silu.metal` - SiLU and fused SiLU multiply kernels
+- ✅ `kernels/metal/softmax.metal` - Numerically stable softmax implementation
+- ✅ `kernels/metal/gemm.metal` - General matrix multiplication kernel
+- ✅ `kernels/metal/vector_add.metal` - Vector addition kernel
+- ✅ `kernels/metal/attention.metal` - Multi-head attention kernels
+
 ### Build & Testing
 - ✅ Successfully built project using CMake
-- ✅ Successfully compiled and executed test_gemm (PASSED)
+- ✅ test_vector_add compiled and verified
+- ✅ test_gemm compiled and executed (PASSED)
+- ✅ test_kernels compiled and executed (ALL 5 TESTS PASSED)
 - ✅ Verified Metal framework integration
 - ✅ metal-cpp external dependency properly configured
 
@@ -47,6 +67,7 @@ MetalLLM/
 ### Project Infrastructure
 - Created `.agent.md` for automated documentation of code changes and progress
 - Updated project documentation with comprehensive README
+- Created CHANGELOG.md for version tracking
 
 ## Building
 
@@ -126,18 +147,31 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 All test executables compile and run successfully:
 
 ```bash
-# Test GEMM operations
+# Unified Transformer Kernel Test Suite (5 comprehensive tests)
+./test_kernels    # ✅ ALL 5 TESTS PASSED
+                  # Tests: RMSNorm, SiLU, SiLU Multiply, Softmax, Softmax Stability
+
+# Individual GEMM Test
 ./test_gemm       # ✅ PASSED
 
-# Test vector operations
-./test_vector_add
-
-# Additional tests available
-./test_softmax
-./test_silu
-./test_rmsnorm
-./test_attention
+# Vector operations test
+./test_vector_add # ✅ PASSED
 ```
+
+### Test Details
+
+**test_kernels** - Comprehensive transformer kernel validation:
+1. **RMSNorm** (4 rows × 512 dims) - Layer normalization with weight scaling
+2. **SiLU** (4096 elements) - Swish activation: x * sigmoid(x)
+3. **SiLU Multiply** (4096 elements) - Fused gate⊗up operation
+4. **Softmax** (8 rows × 512 cols) - Standard attention softmax with verification
+5. **Softmax Stability** (2 rows × 256 cols) - Numerical stability with large inputs ([-100, 100])
+
+Each test includes:
+- CPU reference implementation
+- GPU kernel execution
+- Numerical comparison (tolerance: 1e-4 to 1e-3)
+- Special checks (softmax row sums = 1.0, numerical stability for large values)
 
 ## Troubleshooting
 

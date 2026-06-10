@@ -142,6 +142,19 @@ test_gemm/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_gemm.dir/build.make CMakeFiles/test_gemm.dir/build
 .PHONY : test_gemm/fast
 
+#=============================================================================
+# Target rules for targets named test_kernels
+
+# Build rule for target.
+test_kernels: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_kernels
+.PHONY : test_kernels
+
+# fast build rule for target.
+test_kernels/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_kernels.dir/build.make CMakeFiles/test_kernels.dir/build
+.PHONY : test_kernels/fast
+
 kernels/tests/test_gemm.o: kernels/tests/test_gemm.cpp.o
 .PHONY : kernels/tests/test_gemm.o
 
@@ -165,6 +178,30 @@ kernels/tests/test_gemm.s: kernels/tests/test_gemm.cpp.s
 kernels/tests/test_gemm.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_gemm.dir/build.make CMakeFiles/test_gemm.dir/kernels/tests/test_gemm.cpp.s
 .PHONY : kernels/tests/test_gemm.cpp.s
+
+kernels/tests/test_kernels.o: kernels/tests/test_kernels.cpp.o
+.PHONY : kernels/tests/test_kernels.o
+
+# target to build an object file
+kernels/tests/test_kernels.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_kernels.dir/build.make CMakeFiles/test_kernels.dir/kernels/tests/test_kernels.cpp.o
+.PHONY : kernels/tests/test_kernels.cpp.o
+
+kernels/tests/test_kernels.i: kernels/tests/test_kernels.cpp.i
+.PHONY : kernels/tests/test_kernels.i
+
+# target to preprocess a source file
+kernels/tests/test_kernels.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_kernels.dir/build.make CMakeFiles/test_kernels.dir/kernels/tests/test_kernels.cpp.i
+.PHONY : kernels/tests/test_kernels.cpp.i
+
+kernels/tests/test_kernels.s: kernels/tests/test_kernels.cpp.s
+.PHONY : kernels/tests/test_kernels.s
+
+# target to generate assembly for a file
+kernels/tests/test_kernels.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_kernels.dir/build.make CMakeFiles/test_kernels.dir/kernels/tests/test_kernels.cpp.s
+.PHONY : kernels/tests/test_kernels.cpp.s
 
 kernels/tests/test_vector_add.o: kernels/tests/test_vector_add.cpp.o
 .PHONY : kernels/tests/test_vector_add.o
@@ -199,10 +236,14 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test_gemm"
+	@echo "... test_kernels"
 	@echo "... test_vector_add"
 	@echo "... kernels/tests/test_gemm.o"
 	@echo "... kernels/tests/test_gemm.i"
 	@echo "... kernels/tests/test_gemm.s"
+	@echo "... kernels/tests/test_kernels.o"
+	@echo "... kernels/tests/test_kernels.i"
+	@echo "... kernels/tests/test_kernels.s"
 	@echo "... kernels/tests/test_vector_add.o"
 	@echo "... kernels/tests/test_vector_add.i"
 	@echo "... kernels/tests/test_vector_add.s"
