@@ -81,6 +81,17 @@ MetalLLM/
   - Embedding lookup, RMSNorm, Q/K/V projections, rotary positional encoding, grouped query attention, and output projection
   - New Metal runtime kernels: `rope`, `gqa_attention`, `residual_add`
 
+### KV Cache & Generation Test Suite
+- ✅ **cache/include/metal_llm/kv_cache.h** - Added move constructor/assignment so `KVCache` can be safely moved during `Transformer::forward()` save/restore
+- ✅ **cache/src/kv_cache.cpp** - Implemented safe ownership transfer for KV cache buffers and fixed raw Metal buffer move semantics
+- ✅ **runtime/tests/test_kvcache.cpp** - KV cache prefill/decode and cached vs uncached generation test suite
+  - TEST 1: Prefill + Decode
+  - TEST 2: Full Generation (Greedy, 20 tokens)
+  - TEST 3: Decode Speed Benchmark
+  - TEST 4: Cached vs Uncached Speed Comparison
+  - TEST 5: Sampling with Temperature
+- ✅ **CMakelists.txt** - Added `test_kvcache` executable target
+
 ### Transformer Kernel Suite Implementation
 - ✅ **test_kernels.cpp** - Unified comprehensive kernel test suite (575 lines)
   - **RMSNorm Test**: Root Mean Square Normalization (Rows: 4, Hidden: 512)
@@ -200,6 +211,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - **runtime/include/metal_llm/transformer.h** - Transformer inference class with GGUF weight loading and model pipeline
 - **runtime/src/transformer.cpp** - Transformer forward pass implementation and runtime kernel registration
 - **runtime/tests/test_transformer.cpp** - Transformer inference verification and benchmark test suite
+- **runtime/tests/test_kvcache.cpp** - KV cache generation and cached vs uncached performance test suite
 
 ### GGUF Support
 - **gguf_parser.cpp** - GGUF format parser
@@ -226,6 +238,9 @@ All test executables compile and run successfully:
 # Runtime Integration Test Suite (8 comprehensive tests)
 ./test_runtime    # ✅ ALL 8 TESTS PASSED
                   # Tests: Vector Add, SiLU, GEMM, RMSNorm, Softmax, Attention, Buffer Pool, Custom Kernels
+# KV Cache Generation Test Suite (5 comprehensive tests)
+./test_kvcache <path-to-gguf-file>    # ✅ New KV cache generation test suite
+                  # Tests: Prefill+Decode, Full Generation, Decode Speed, Cached vs Uncached, Sampling
 # Transformer Inference Test Suite (5 comprehensive tests)
 ./test_transformer <path-to-gguf-file>    # ✅ ALL 5 TESTS PASSED
                   # Tests: Model load, single-token forward, multi-token forward, determinism, perf benchmark

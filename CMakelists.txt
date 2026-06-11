@@ -4,54 +4,41 @@ project(MetalLLM LANGUAGES CXX OBJCXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Find frameworks
 find_library(METAL_FRAMEWORK Metal REQUIRED)
 find_library(FOUNDATION_FRAMEWORK Foundation REQUIRED)
 find_library(METALKIT_FRAMEWORK MetalKit REQUIRED)
 
-# metal-cpp headers
 set(METAL_CPP_DIR ${CMAKE_SOURCE_DIR}/external/metal-cpp)
 
 if(NOT EXISTS "${METAL_CPP_DIR}/Foundation/Foundation.hpp")
-    message(FATAL_ERROR
-        "metal-cpp not found at ${METAL_CPP_DIR}\n"
-        "Please download from https://developer.apple.com/metal/cpp/\n"
-        "and extract to external/metal-cpp/"
-    )
+    message(FATAL_ERROR "metal-cpp not found at ${METAL_CPP_DIR}")
 endif()
-
 message(STATUS "Found metal-cpp at: ${METAL_CPP_DIR}")
 
-# Global includes
 include_directories(${METAL_CPP_DIR})
 include_directories(${CMAKE_SOURCE_DIR}/runtime/include)
 include_directories(${CMAKE_SOURCE_DIR}/gguf/include)
+include_directories(${CMAKE_SOURCE_DIR}/cache/include)
 
-# Common link libraries
-set(METAL_LIBS
-    ${METAL_FRAMEWORK}
-    ${FOUNDATION_FRAMEWORK}
-    ${METALKIT_FRAMEWORK}
-)
+set(METAL_LIBS ${METAL_FRAMEWORK} ${FOUNDATION_FRAMEWORK} ${METALKIT_FRAMEWORK})
 
-# ─── GGUF Library ───
+# ─── Libraries ───
 add_library(metal_llm_gguf STATIC
     gguf/src/gguf_parser.cpp
     gguf/src/tensor_loader.cpp
 )
 target_compile_options(metal_llm_gguf PRIVATE -fno-objc-arc)
 
-# ─── Full Runtime Library (includes Metal impl + runtime + transformer) ───
 add_library(metal_llm_full STATIC
     runtime/src/metal_impl.cpp
     runtime/src/runtime.cpp
     runtime/src/transformer.cpp
+    cache/src/kv_cache.cpp
 )
 target_link_libraries(metal_llm_full metal_llm_gguf ${METAL_LIBS})
 target_compile_options(metal_llm_full PRIVATE -fno-objc-arc)
 
-# ─── Test Targets (standalone, with their own #defines) ───
-
+# ─── Standalone kernel tests (own #defines) ───
 add_executable(test_vector_add kernels/tests/test_vector_add.cpp)
 target_link_libraries(test_vector_add ${METAL_LIBS})
 target_compile_options(test_vector_add PRIVATE -fno-objc-arc)
@@ -68,17 +55,19 @@ add_executable(test_attention kernels/tests/test_attention.cpp)
 target_link_libraries(test_attention ${METAL_LIBS})
 target_compile_options(test_attention PRIVATE -fno-objc-arc)
 
-# Runtime test (links against full library — no #defines in .cpp)
+# ─── Tests linking against full library (NO #defines in .cpp) ───
 add_executable(test_runtime runtime/tests/test_runtime.cpp)
 target_link_libraries(test_runtime metal_llm_full ${METAL_LIBS})
 target_compile_options(test_runtime PRIVATE -fno-objc-arc)
 
-# GGUF test (has its own #defines since it doesn't link metal_llm_full)
 add_executable(test_gguf gguf/tests/test_gguf.cpp)
 target_link_libraries(test_gguf metal_llm_gguf ${METAL_LIBS})
 target_compile_options(test_gguf PRIVATE -fno-objc-arc)
 
-# Transformer test (links against full library — no #defines in .cpp)
 add_executable(test_transformer runtime/tests/test_transformer.cpp)
 target_link_libraries(test_transformer metal_llm_full ${METAL_LIBS})
 target_compile_options(test_transformer PRIVATE -fno-objc-arc)
+
+add_executable(test_kvcache runtime/tests/test_kvcache.cpp)
+target_link_libraries(test_kvcache metal_llm_full ${METAL_LIBS})
+target_compile_options(test_kvcache PRIVATE -fno-objc-arc)

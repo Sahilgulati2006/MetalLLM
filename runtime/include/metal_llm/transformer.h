@@ -4,33 +4,41 @@
 #include "metal_llm/model_config.h"
 #include "metal_llm/gguf_parser.h"
 #include "metal_llm/tensor_loader.h"
+#include "metal_llm/kv_cache.h"
 #include <vector>
 #include <string>
+#include <functional>
 
 namespace metal_llm {
 
-// Holds all GPU buffers for one transformer layer's weights
 struct LayerWeights {
-    MTL::Buffer* attn_norm;     // [hidden_size]
-    MTL::Buffer* attn_q;        // [hidden_size, hidden_size]
-    MTL::Buffer* attn_k;        // [hidden_size, kv_dim]
-    MTL::Buffer* attn_v;        // [hidden_size, kv_dim]
-    MTL::Buffer* attn_output;   // [hidden_size, hidden_size]
-    MTL::Buffer* ffn_norm;      // [hidden_size]
-    MTL::Buffer* ffn_gate;      // [hidden_size, intermediate_size]
-    MTL::Buffer* ffn_up;        // [hidden_size, intermediate_size]
-    MTL::Buffer* ffn_down;      // [intermediate_size, hidden_size]
+    MTL::Buffer* attn_norm;
+    MTL::Buffer* attn_q;
+    MTL::Buffer* attn_k;
+    MTL::Buffer* attn_v;
+    MTL::Buffer* attn_output;
+    MTL::Buffer* ffn_norm;
+    MTL::Buffer* ffn_gate;
+    MTL::Buffer* ffn_up;
+    MTL::Buffer* ffn_down;
 };
 
-// Holds all model weights on GPU
 struct ModelWeights {
-    MTL::Buffer* token_embedding;   // [vocab_size, hidden_size]
-    MTL::Buffer* output_norm;       // [hidden_size]
-    MTL::Buffer* output_weight;     // [hidden_size, vocab_size]
+    MTL::Buffer* token_embedding;
+    MTL::Buffer* output_norm;
+    MTL::Buffer* output_weight;
     std::vector<LayerWeights> layers;
 };
 
-// The main transformer inference class
+// Sampling parameters
+struct SamplingParams {
+    float temperature = 0.8f;
+    int top_k = 40;
+    float top_p = 0.9f;
+    uint32_t max_tokens = 128;
+    uint32_t stop_token = 2;  // EOS token for LLaMA
+};
+
 class Transformer {
 public:
     Transformer(Runtime& runtime);
@@ -39,34 +47,51 @@ public:
     // Load model from GGUF file
     void loadModel(const std::string& ggufPath);
 
-    // Run forward pass: token_ids -> logits
-    // Returns logits for the LAST token position (for generation)
+    // Prefill: process entire prompt, fill KV cache
+    // Returns logits for the last token
+    std::vector<float> prefill(const std::vector<uint32_t>& tokenIds);
+
+    // Decode: process ONE new token using KV cache
+    // Returns logits for the next position
+    std::vector<float> decode(uint32_t tokenId);
+
+    // Full forward pass (no cache - original behavior)
     std::vector<float> forward(const std::vector<uint32_t>& tokenIds);
 
-    // Get model config
-    const ModelConfig& config() const { return m_config; }
+    // Generate: prefill + decode loop
+    std::vector<uint32_t> generate(const std::vector<uint32_t>& promptTokens,
+                                    const SamplingParams& params = SamplingParams());
 
-    // Check if model is loaded
+    // Reset KV cache (call before new generation)
+    void resetCache() { m_kvCache.reset(); }
+
+    // Accessors
+    const ModelConfig& config() const { return m_config; }
     bool isLoaded() const { return m_loaded; }
+    const KVCache& kvCache() const { return m_kvCache; }
 
 private:
     Runtime& m_runtime;
     ModelConfig m_config;
     ModelWeights m_weights;
+    KVCache m_kvCache;
     bool m_loaded = false;
 
-    // Register transformer-specific kernels
     void registerKernels();
 
-    // Forward pass stages
+    // Core operations
     void embedding(const std::vector<uint32_t>& tokenIds, MTL::Buffer* output);
+    void embeddingSingle(uint32_t tokenId, MTL::Buffer* output);
     void applyRoPE(MTL::Buffer* q, MTL::Buffer* k, uint32_t seq_len, uint32_t startPos);
     void gqaAttention(MTL::Buffer* q, MTL::Buffer* k, MTL::Buffer* v,
                       MTL::Buffer* output, uint32_t seq_len);
-
-    // Helper: matrix multiply (handles the shapes)
+    void gqaAttentionCached(MTL::Buffer* q, MTL::Buffer* k_cache, MTL::Buffer* v_cache,
+                            MTL::Buffer* output, uint32_t q_len, uint32_t kv_len);
     void matmul(MTL::Buffer* input, MTL::Buffer* weight, MTL::Buffer* output,
                 uint32_t M, uint32_t N, uint32_t K);
+
+    // Sampling
+    uint32_t sampleToken(const std::vector<float>& logits, const SamplingParams& params);
 };
 
 } // namespace metal_llm

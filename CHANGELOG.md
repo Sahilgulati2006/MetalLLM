@@ -62,6 +62,17 @@ All notable changes to this project will be documented in this file.
   - All 8 tests verify proper abstraction and GPU execution
   - **Result**: ALL 8 TESTS PASSED
 
+### Added - KV Cache Generation Test Suite
+- **runtime/tests/test_kvcache.cpp** - KV cache and generation test suite
+  - TEST 1: Prefill + Decode
+  - TEST 2: Full Generation (Greedy, 20 tokens)
+  - TEST 3: Decode Speed Benchmark
+  - TEST 4: Cached vs Uncached Speed Comparison
+  - TEST 5: Sampling with Temperature
+- **cache/include/metal_llm/kv_cache.h** - Added move constructor and move assignment operator to safely transfer cache ownership
+- **cache/src/kv_cache.cpp** - Implemented safe ownership transfer for raw Metal cache buffers and fixed `Transformer::forward()` save/restore behavior
+- **CMakelists.txt** - Added `test_kvcache` executable target
+
 ### Added - Transformer Inference Layer
 - **runtime/include/metal_llm/transformer.h** - Transformer model interface, weight buffers, and model configuration handling
 - **runtime/src/transformer.cpp** - Transformer GGUF weight loading, embedding, RoPE, grouped query attention, FFN, residual add, and final logits projection
