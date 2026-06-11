@@ -11,7 +11,7 @@ All notable changes to this project will be documented in this file.
   - Tensor information retrieval (name, shape, type, quantization)
   - Memory mapping for efficient file access
   - GPU buffer allocation and data loading
-  - Quantized tensor dequantization (Q4_0, Q4_1, F32, F16, Q8_0, etc.)
+  - Quantized tensor dequantization (Q4_0, Q4_1, F32, F16, Q8_0, Q6_K, etc.)
   - Automatic quantization format detection
 
 - **gguf/include/metal_llm/** - Public header files
@@ -28,6 +28,7 @@ All notable changes to this project will be documented in this file.
   - TEST 6: Full Model Summary - Complete model information
   - Compatible with HuggingFace GGUF models (TinyLlama, Llama, Mistral, etc.)
   - **Result**: ALL 6 TESTS PASSED
+- Fixed missing `dequantize_q6_k` declaration in `tensor_loader.h` to resolve GGUF loader compilation errors
 
 ### Added - Runtime Integration Layer
 - **metal_llm_runtime** - Static C++ library providing high-level runtime API
@@ -55,10 +56,24 @@ All notable changes to this project will be documented in this file.
 - **test_runtime.cpp** - Comprehensive runtime integration test suite (389 lines)
   - Tests all high-level runtime API wrappers
   - Validates buffer pool reuse and memory efficiency
+  - TEST 7: Buffer Pool Reuse verifies repeated allocate/free behavior and checks `bufferPool().reuseRate() > 0%`
   - Tests custom kernel registration and execution
   - Includes runtime statistics output
   - All 8 tests verify proper abstraction and GPU execution
   - **Result**: ALL 8 TESTS PASSED
+
+### Added - Transformer Inference Layer
+- **runtime/include/metal_llm/transformer.h** - Transformer model interface, weight buffers, and model configuration handling
+- **runtime/src/transformer.cpp** - Transformer GGUF weight loading, embedding, RoPE, grouped query attention, FFN, residual add, and final logits projection
+  - Loads GGUF config and weights through `TensorLoader`
+  - Supports embedding lookup, RMSNorm, Q/K/V projections, rotary positional encoding, grouped query attention, and output projection
+  - Registers new runtime kernels: `rope`, `gqa_attention`, `residual_add`
+- **runtime/tests/test_transformer.cpp** - Transformer inference test suite (5 tests)
+  - TEST 1: Load model from GGUF
+  - TEST 2: Single-token forward pass
+  - TEST 3: Multi-token forward pass
+  - TEST 4: Determinism check
+  - TEST 5: Performance benchmark
 
 ### Added - Attention Kernel Suite
 - **test_attention.cpp** - Comprehensive unified test suite for attention operations (747 lines)

@@ -128,6 +128,9 @@ MTL::Buffer* TensorLoader::loadTensorAsFloat(const std::string& name) const {
         case GGMLType::Q4_0:
             dequantize_q4_0(data, dst, numElements);
             break;
+        case GGMLType::Q6_K:
+            dequantize_q6_k(data, dst, numElements);
+            break;
         default:
             buffer->release();
             throw std::runtime_error(
@@ -233,4 +236,49 @@ void TensorLoader::dequantize_q4_0(const void* src, float* dst, size_t numElemen
     }
 }
 
+void TensorLoader::dequantize_q6_k(const void* src, float* dst, size_t numElements) {
+    // Q6_K format: blocks of 256 elements
+    // Block layout (210 bytes total):
+    //   ql[128]    - lower 4 bits of 6-bit quants
+    //   qh[64]     - upper 2 bits of 6-bit quants
+    //   scales[16] - int8 scale values per group of 16
+    //   d[2]       - fp16 super-block scale
+
+    const uint8_t* bytes = static_cast<const uint8_t*>(src);
+    size_t numBlocks = numElements / 256;
+
+    for (size_t block = 0; block < numBlocks; block++) {
+        const uint8_t* ql = bytes;
+        const uint8_t* qh = bytes + 128;
+        const int8_t* sc = reinterpret_cast<const int8_t*>(bytes + 192);
+
+        // Read super-block scale (fp16 at offset 208)
+        uint16_t d_fp16;
+        memcpy(&d_fp16, bytes + 208, 2);
+        float d;
+        convert_f16_to_f32(&d_fp16, &d, 1);
+
+        float* y = dst + block * 256;
+
+        for (int n = 0; n < 256; n += 128) {
+            int is = n / 16;
+            for (int l = 0; l < 32; l++) {
+                int8_t q1 = (int8_t)((ql[l]      & 0xF) | (((qh[l] >> 0) & 3) << 4)) - 32;
+                int8_t q2 = (int8_t)((ql[l + 32] & 0xF) | (((qh[l] >> 2) & 3) << 4)) - 32;
+                int8_t q3 = (int8_t)((ql[l]      >> 4)  | (((qh[l] >> 4) & 3) << 4)) - 32;
+                int8_t q4 = (int8_t)((ql[l + 32] >> 4)  | (((qh[l] >> 6) & 3) << 4)) - 32;
+
+                y[l +  0] = d * sc[is + 0] * q1;
+                y[l + 32] = d * sc[is + 2] * q2;
+                y[l + 64] = d * sc[is + 4] * q3;
+                y[l + 96] = d * sc[is + 6] * q4;
+            }
+            y  += 128;
+            ql += 64;
+            qh += 32;
+        }
+
+        bytes += 210;  // advance to next block
+    }
+}
 } // namespace metal_llm

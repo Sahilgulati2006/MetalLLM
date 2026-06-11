@@ -39,7 +39,7 @@ MetalLLM/
   - Tensor loader with memory mapping support
   - GPU buffer management for tensors
   - Quantized tensor dequantization (to float)
-  - Support for multiple quantization formats
+  - Support for multiple quantization formats, including Q6_K
   - Metadata extraction (architecture, model name, dimensions, etc.)
 
 - ✅ **test_gguf.cpp** - Comprehensive GGUF loader test suite (263 lines) 🆕
@@ -49,7 +49,7 @@ MetalLLM/
   - **TEST 4: Memory Map & Load Tensor** - File memory mapping and tensor access
   - **TEST 5: Load Tensor to GPU Buffer** - GPU buffer allocation and dequantization
   - **TEST 6: Full Model Summary** - Complete model information display
-  - Supports popular quantization formats (Q4_0, Q4_1, F32, F16, etc.)
+  - Supports popular quantization formats (Q4_0, Q4_1, F32, F16, Q8_0, Q6_K)
   - Compatible with HuggingFace GGUF models (TinyLlama, Llama, Mistral, etc.)
   - **Result**: All tests PASSED (with compatible GGUF model file)
 
@@ -68,10 +68,18 @@ MetalLLM/
   - **TEST 4: RMSNorm** - Runtime normalization (2×256 rows×dims)
   - **TEST 5: Softmax** - Runtime softmax (4×256 rows×cols)
   - **TEST 6: Attention** - Runtime multi-head attention (4 heads, seq=32, dim=64)
-  - **TEST 7: Buffer Pool Reuse** - Validates buffer pool reuse metrics
+  - **TEST 7: Buffer Pool Reuse** - Verifies repeated allocate/free behavior and checks `runtime.bufferPool().reuseRate() > 0`
   - **TEST 8: Custom Kernel Registration** - Tests dynamic kernel registration
   - Tests Metal framework abstraction and runtime efficiency
   - **Result**: All tests PASSED (exit code 0)
+
+### Transformer Inference Implementation
+- ✅ **runtime/include/metal_llm/transformer.h** - Transformer model class and GPU weight layout
+- ✅ **runtime/src/transformer.cpp** - GGUF model loading, embedding, RoPE, GQA attention, FFN, residual add, and final logits projection
+  - `Transformer::loadModel()` loads model config and weights through `TensorLoader`
+  - `Transformer::forward()` implements the full forward pass for token sequences
+  - Embedding lookup, RMSNorm, Q/K/V projections, rotary positional encoding, grouped query attention, and output projection
+  - New Metal runtime kernels: `rope`, `gqa_attention`, `residual_add`
 
 ### Transformer Kernel Suite Implementation
 - ✅ **test_kernels.cpp** - Unified comprehensive kernel test suite (575 lines)
@@ -118,6 +126,9 @@ MetalLLM/
 - Fixed `id` type undefined error in MetalContext.hpp
   - Issue: Conditional preprocessor logic was incorrectly scoping type definitions
   - Resolution: Ensured proper type availability across both `__OBJC__` and C++ compilation modes
+- Fixed GGUF tensor loader helper declaration for Q6_K dequantization in `tensor_loader.h`
+  - Issue: Missing `dequantize_q6_k` declaration caused compilation failures
+  - Resolution: Declared the helper in the public `TensorLoader` interface
 
 ### Project Infrastructure
 - Created `.agent.md` for automated documentation of code changes and progress
@@ -185,6 +196,11 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - **memory_manager.cpp** - Memory allocation and deallocation
 - **kernel_dispatcher.cpp** - Kernel scheduling and execution
 
+### Transformer
+- **runtime/include/metal_llm/transformer.h** - Transformer inference class with GGUF weight loading and model pipeline
+- **runtime/src/transformer.cpp** - Transformer forward pass implementation and runtime kernel registration
+- **runtime/tests/test_transformer.cpp** - Transformer inference verification and benchmark test suite
+
 ### GGUF Support
 - **gguf_parser.cpp** - GGUF format parser
 - **tensor_loader.cpp** - Tensor loading from GGUF files
@@ -210,7 +226,9 @@ All test executables compile and run successfully:
 # Runtime Integration Test Suite (8 comprehensive tests)
 ./test_runtime    # ✅ ALL 8 TESTS PASSED
                   # Tests: Vector Add, SiLU, GEMM, RMSNorm, Softmax, Attention, Buffer Pool, Custom Kernels
-
+# Transformer Inference Test Suite (5 comprehensive tests)
+./test_transformer <path-to-gguf-file>    # ✅ ALL 5 TESTS PASSED
+                  # Tests: Model load, single-token forward, multi-token forward, determinism, perf benchmark
 # Unified Transformer Kernel Test Suite (5 comprehensive tests)
 ./test_kernels    # ✅ ALL 5 TESTS PASSED
                   # Tests: RMSNorm, SiLU, SiLU Multiply, Softmax, Softmax Stability

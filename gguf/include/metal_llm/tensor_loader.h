@@ -58,6 +58,8 @@ private:
     static void dequantize_q8_0(const void* src, float* dst, size_t numElements);
     // Helper: dequantize Q4_0 block to float
     static void dequantize_q4_0(const void* src, float* dst, size_t numElements);
+    // Helper: dequantize Q6_K block to float
+    static void dequantize_q6_k(const void* src, float* dst, size_t numElements);
     // Helper: convert F16 to F32
     static void convert_f16_to_f32(const void* src, float* dst, size_t numElements);
 };
