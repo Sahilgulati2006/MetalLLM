@@ -3,3 +3,7 @@ models/
 *.gguf
 *.bin
 *.safetensors
+venv/
+__pycache__/
+*.pyc
+build/
