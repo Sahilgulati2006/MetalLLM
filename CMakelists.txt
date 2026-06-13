@@ -71,3 +71,41 @@ target_compile_options(test_transformer PRIVATE -fno-objc-arc)
 add_executable(test_kvcache runtime/tests/test_kvcache.cpp)
 target_link_libraries(test_kvcache metal_llm_full ${METAL_LIBS})
 target_compile_options(test_kvcache PRIVATE -fno-objc-arc)
+
+# Quantization Test (standalone, has own #defines)
+add_executable(test_quantization quantization/tests/test_quantization.cpp)
+target_link_libraries(test_quantization ${METAL_LIBS})
+target_compile_options(test_quantization PRIVATE -fno-objc-arc)
+
+# ─── Python Bindings (optional) ───
+option(BUILD_PYTHON "Build Python bindings" ON)
+if(BUILD_PYTHON)
+    find_package(Python3 COMPONENTS Interpreter Development)
+    if(Python3_FOUND)
+        execute_process(
+            COMMAND ${Python3_EXECUTABLE} -m pybind11 --cmakedir
+            OUTPUT_VARIABLE pybind11_DIR
+            OUTPUT_STRIP_TRAILING_WHITESPACE
+            RESULT_VARIABLE pybind11_RESULT
+        )
+        if(pybind11_RESULT EQUAL 0)
+            find_package(pybind11 CONFIG PATHS ${pybind11_DIR})
+            if(pybind11_FOUND)
+                pybind11_add_module(_metal_llm python/bindings.cpp)
+                target_link_libraries(_metal_llm PRIVATE metal_llm_full ${METAL_LIBS})
+                target_compile_options(_metal_llm PRIVATE -fno-objc-arc)
+                set_target_properties(_metal_llm PROPERTIES
+                    OUTPUT_NAME "_metal_llm"
+                    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/python/metal_llm"
+                )
+                message(STATUS "Python bindings: ENABLED")
+            else()
+                message(STATUS "Python bindings: DISABLED (pybind11 not found)")
+            endif()
+        else()
+            message(STATUS "Python bindings: DISABLED (pybind11 not installed)")
+        endif()
+    else()
+        message(STATUS "Python bindings: DISABLED (Python3 not found)")
+    endif()
+endif()
