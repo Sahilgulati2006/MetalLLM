@@ -1,0 +1,120 @@
+{
+  "model": {
+    "architecture": "llama",
+    "name": "tinyllama_tinyllama-1.1b-chat-v1.0",
+    "vocab_size": 32000,
+    "hidden_size": 2048,
+    "intermediate_size": 5632,
+    "num_layers": 22,
+    "num_attention_heads": 32,
+    "num_kv_heads": 4,
+    "head_dim": 64,
+    "context_length": 2048,
+    "rope_freq_base": 10000.0
+  },
+  "device": "Apple M2 Pro",
+  "load_time_s": 3.2,
+  "prefill": [
+    {
+      "seq_len": 1,
+      "ms": 344.1,
+      "tok_per_sec": 2.9
+    },
+    {
+      "seq_len": 2,
+      "ms": 131.9,
+      "tok_per_sec": 15.2
+    },
+    {
+      "seq_len": 4,
+      "ms": 127.3,
+      "tok_per_sec": 31.4
+    },
+    {
+      "seq_len": 8,
+      "ms": 130.2,
+      "tok_per_sec": 61.5
+    },
+    {
+      "seq_len": 16,
+      "ms": 132.6,
+      "tok_per_sec": 120.7
+    },
+    {
+      "seq_len": 32,
+      "ms": 180.1,
+      "tok_per_sec": 177.6
+    },
+    {
+      "seq_len": 64,
+      "ms": 284.5,
+      "tok_per_sec": 225.0
+    }
+  ],
+  "decode": [
+    {
+      "context_len": 4,
+      "ms_per_token": 117.6,
+      "tok_per_sec": 8.5
+    },
+    {
+      "context_len": 16,
+      "ms_per_token": 116.5,
+      "tok_per_sec": 8.6
+    },
+    {
+      "context_len": 32,
+      "ms_per_token": 118.3,
+      "tok_per_sec": 8.5
+    },
+    {
+      "context_len": 64,
+      "ms_per_token": 118.3,
+      "tok_per_sec": 8.5
+    },
+    {
+      "context_len": 128,
+      "ms_per_token": 119.5,
+      "tok_per_sec": 8.4
+    }
+  ],
+  "generation": [
+    {
+      "prompt": "Hello",
+      "prompt_tokens": 2,
+      "generated_tokens": 30,
+      "total_time_ms": 3480,
+      "tokens_per_sec": 8.6,
+      "output_preview": "citepcitepcitepcitepcitepcitepcitep\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0437\u0432\u043e\u0437\u0432\u043e\u0437\u0432\u043e"
+    },
+    {
+      "prompt": "The meaning of life is",
+      "prompt_tokens": 6,
+      "generated_tokens": 30,
+      "total_time_ms": 3496,
+      "tokens_per_sec": 8.6,
+      "output_preview": "\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c"
+    },
+    {
+      "prompt": "Once upon a time in a land far",
+      "prompt_tokens": 10,
+      "generated_tokens": 30,
+      "total_time_ms": 3378,
+      "tokens_per_sec": 8.9,
+      "output_preview": "\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u0442\u0432\u0430\u0442\u0435\u043b\u044c"
+    },
+    {
+      "prompt": "Write a Python function that",
+      "prompt_tokens": 8,
+      "generated_tokens": 30,
+      "total_time_ms": 3383,
+      "tokens_per_sec": 8.9,
+      "output_preview": "\u0441\u0442\u0430\u043b\u0438 \u0441\u0442\u0430\u043b\u0438 \u0441\u0442\u0430\u043b\u0438 \u0441\u0442\u0430\u043b\u0438 \u0441\u0442\u0430\u043b\u0438 \u0441\u0442\u0430\u043b\u0438 \u0441\u0442\u0430\u043b\u0438 \u0441\u0442\u0430\u043b\u0438 \u0441\u0442\u0430\u043b\u0438 \u0441\u0442\u0430\u043b\u0438 "
+    }
+  ],
+  "memory": {
+    "weights_mb": 4196.3,
+    "kv_cache_mb": 88.0,
+    "total_estimated_mb": 4284.3
+  }
+}
